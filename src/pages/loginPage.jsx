@@ -1,10 +1,12 @@
 import axios from "axios";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function LoginPage(){
     const [email,setEmail] = useState("");
     const [password,setPassword] = useState("");
+    const navigate = useNavigate();
 
     async function handelLogin(){
         console.log("Email :",email)
@@ -16,9 +18,19 @@ export default function LoginPage(){
             password : password
         })
         console.log("Login successful:",response.data)
+        toast.success("Login successful")
+        localStorage.setItem("token",response.data.token)
+
+        if(response.data.isAdmin){
+            //rederect to admin dashbord
+            navigate("/admin")
+        }else{
+            //rederct to user dashbord
+            navigate("/")
+        }
         
         }catch(e){
-            console.log(e)
+            toast.error(e.response.data.message)
         }
     }
     return (
