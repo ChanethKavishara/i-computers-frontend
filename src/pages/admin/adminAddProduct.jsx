@@ -18,11 +18,13 @@ export default function AdminAddProduct() {
     const [category, setCategory] = useState("Laptop");
     const [isAVailable, setIsAVailable] = useState(true);
     const [stock, setStock] = useState(0);
+    const [isSaving,setIsSaving] = useState(false);
 
     const navigate = useNavigate();
 
     async function handleSave() {
         try {
+            setIsSaving(true);
             const token = localStorage.getItem("token");
 
             if (!token) {
@@ -82,6 +84,7 @@ export default function AdminAddProduct() {
             navigate("/admin/product");
 
         } catch (error) {
+            setIsSaving(false)
             console.log("Product save error:", error);
 
             toast.error(
@@ -130,7 +133,7 @@ export default function AdminAddProduct() {
                             onClick={handleSave}
                             className="rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700 active:scale-95"
                         >
-                            Save Product
+                            {isSaving? "Saving..." : "Save Product"}
                         </button>
                     </div>
                 </div>
@@ -425,7 +428,7 @@ export default function AdminAddProduct() {
                         onClick={handleSave}
                         className="rounded-xl bg-indigo-600 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700 active:scale-95"
                     >
-                        Save Product
+                         {isSaving? "Saving....." : "Save Product"}
                     </button>
 
                 </div>

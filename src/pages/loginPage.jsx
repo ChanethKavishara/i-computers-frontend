@@ -1,71 +1,116 @@
+
 import axios from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 
-export default function LoginPage(){
-    const [email,setEmail] = useState("");
-    const [password,setPassword] = useState("");
+export default function LoginPage() {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
     const navigate = useNavigate();
 
-    async function handelLogin(){
-        console.log("Email :",email)
-        console.log("Password :",password)
+    async function handelLogin() {
+        console.log("Email :", email);
+        console.log("Password :", password);
 
-        try{
-          const response = await axios.post(import.meta.env.VITE_API_URL+"/users/login",{
-            email : email,
-            password : password
-        })
-        console.log("Login successful:",response.data)
-        toast.success("Login successful")
-        localStorage.setItem("token",response.data.token)
+        try {
+            const response = await axios.post(
+                import.meta.env.VITE_API_URL + "/users/login",
+                {
+                    email: email,
+                    password: password
+                }
+            );
 
-        if(response.data.isAdmin){
-            //rederect to admin dashbord
-            navigate("/admin")
-        }else{
-            //rederct to user dashbord
-            navigate("/")
-        }
-        
-        }catch(e){
-            toast.error(e.response.data.message)
+            console.log("Login successful:", response.data);
+            toast.success("Login successful");
+            localStorage.setItem("token", response.data.token);
+
+            if (response.data.isAdmin) {
+                // Redirect to admin dashboard
+                navigate("/admin");
+            } else {
+                // Redirect to user dashboard
+                navigate("/");
+            }
+
+        } catch (e) {
+            toast.error(e.response.data.message);
         }
     }
-    return (
-        <div className="w-full h-screen flex justify-center items-center bg-[url('/login-bg.jpg')] bg-center bg-cover bg-no-repeat">
-            <div className="w-1/2 h-full">
 
+    return (
+        <div className="flex min-h-screen w-full items-center justify-center bg-[url('/login-bg.jpg')] bg-cover bg-center bg-no-repeat">
+
+            {/* Left Side - Background */}
+            <div className="hidden h-screen w-1/2 md:block">
             </div>
 
-             <div className="w-1/2 h-full flex justify-center items-center">
+            {/* Right Side - Login Form */}
+            <div className="flex min-h-screen w-full items-center justify-center px-4 py-8 sm:px-6 md:w-1/2 md:px-8">
 
-                <div className="w-[400px] h-[500px] backdrop-blur-lg rounded-xl shadow-2xl flex flex-col justify-center items-center">
-                    <h1 className="text-4xl font-bold mb-8  text-secondary">Sign In</h1>
+                <div className="flex min-h-[450px] w-full max-w-[400px] flex-col items-center justify-center rounded-xl bg-white/20 p-6 shadow-2xl backdrop-blur-lg sm:min-h-[500px] sm:p-8">
 
-                    <input onChange={
-                        (e)=>{
-                            setEmail(e.target.value)
-                        }
-                    }
-                    value={email}
-                    type="text" placeholder="e-mail" className="w-3/4 p-3 mb-6 rounded-lg border shadow-lg border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent"/>
-                    <input onChange={
-                        (e)=>{
-                            setPassword(e.target.value)
-                        }
-                    } 
-                    value={password}
-                    type="password" placeholder="password" className="w-3/4 p-3 rounded-lg border shadow-lg border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent"/>
-                        <p className="w-3/4 mb-6 text-right text-secondary">Forget passowrd?<Link to="/forgot-password" className="text-accent hover:underline"> click here</Link></p>
-                    <button onClick={handelLogin} className="w-3/4 p-3 bg-accent text-primary rounded-lg">
+                    <h1 className="mb-8 text-3xl font-bold text-secondary sm:text-4xl">
+                        Sign In
+                    </h1>
+
+                    {/* Email */}
+                    <input
+                        onChange={(e) => {
+                            setEmail(e.target.value);
+                        }}
+                        value={email}
+                        type="text"
+                        placeholder="e-mail"
+                        className="mb-6 w-full rounded-lg border border-gray-300 p-3 shadow-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                    />
+
+                    {/* Password */}
+                    <input
+                        onChange={(e) => {
+                            setPassword(e.target.value);
+                        }}
+                        value={password}
+                        type="password"
+                        placeholder="password"
+                        className="w-full rounded-lg border border-gray-300 p-3 shadow-lg focus:outline-none focus:ring-2 focus:ring-accent"
+                    />
+
+                    {/* Forgot Password */}
+                    <p className="mb-6 mt-3 w-full text-right text-sm text-secondary sm:text-base">
+                        Forget password?
+                        <Link
+                            to="/forgot-password"
+                            className="text-accent hover:underline"
+                        >
+                            {" "}click here
+                        </Link>
+                    </p>
+
+                    {/* Sign In Button */}
+                    <button
+                        onClick={handelLogin}
+                        className="w-full rounded-lg bg-accent p-3 text-primary transition duration-300 hover:opacity-90 active:scale-[0.98]"
+                    >
                         Sign In
                     </button>
-                    <p className="w-3/4 mt-6 text-center text-secondary">Don't have an account?<Link to="/forgot-password" className="text-accent hover:underline"> Resgister</Link></p>
+
+                    {/* Register */}
+                    <p className="mt-6 w-full text-center text-sm text-secondary sm:text-base">
+                        Don't have an account?
+                        <Link
+                            to="/forgot-password"
+                            className="text-accent hover:underline"
+                        >
+                            {" "}Register
+                        </Link>
+                    </p>
+
                 </div>
-                
+
             </div>
+
         </div>
-    )
+    );
 }

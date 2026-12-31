@@ -14,7 +14,7 @@ function App() {
         <div className='w-full h-screen flex justify-center items-center relative bg-primary text-secondary'>
           <Toaster position='top-right'/>
           <Routes>
-            <Route path='/' element = {<HomePage/>}/>
+            <Route path='/*' element = {<HomePage/>}/>
             <Route path='/admin/*' element = {<AdminPage/>}/>
             <Route path='/test' element = {<TestPage/>}/>
             <Route path='/login' element = {<LoginPage/>}/>

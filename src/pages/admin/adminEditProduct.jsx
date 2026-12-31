@@ -9,7 +9,9 @@ export default function AdminEditProduct() {
     const location = useLocation();
     const [productId, setProductId] = useState(location.state?.productId || "");
     const [name, setName] = useState(location.state?.name || "");
-    const [altName, setAltName] = useState(location.state.altName ? location.state.altName.join(",") : "");
+    const [altName, setAltName] = useState(
+    location.state?.altName?.join(",") || ""
+    );
     const [price, setPrice] = useState(location.state?.price || "");
     const [lablelledPrice, setLablelledPrice] = useState(location.state?.lablelledPrice || "");
     const [description, setDescription] = useState(location.state?.description || "");
@@ -17,8 +19,11 @@ export default function AdminEditProduct() {
     const [brand, setBrand] = useState(location.state?.brand || "");
     const [model, setModel] = useState(location.state?.model || "");
     const [category, setCategory] = useState(location.state?.category || "");
-    const [isAVailable, setIsAVailable] = useState(location.state?.isAVailable || "");
+    const [isAVailable, setIsAVailable] = useState(
+    location.state?.isAVailable ?? true
+    );
     const [stock, setStock] = useState(location.state?.stock || "");
+    const [isUpdating,setIsUpdating]  = useState(false);
 
     useEffect(()=>{
 
@@ -30,8 +35,9 @@ export default function AdminEditProduct() {
 
     const navigate = useNavigate();
 
-    async function handleSave() {
+    async function handleUpdate() {
         try {
+            setIsUpdating(true);
             const token = localStorage.getItem("token");
 
             if (!token) {
@@ -51,6 +57,7 @@ export default function AdminEditProduct() {
             );
 
             const urls = await Promise.all(mediaUploadPromises);
+
 
             // Convert alternative names into an array
             const altNamesArray = altName
@@ -74,9 +81,13 @@ export default function AdminEditProduct() {
                 stock: Number(stock)
             };
 
+            if (urls.length === 0) {
+                productData.images = location.state?.images || [];
+                    }
+
             // Send product data to backend
-            const response = await axios.post(
-                import.meta.env.VITE_API_URL + "/products",
+            const response = await axios.put(
+                import.meta.env.VITE_API_URL + "/products/"+productId,
                 productData,
                 {
                     headers: {
@@ -87,10 +98,11 @@ export default function AdminEditProduct() {
 
             console.log(response.data);
 
-            toast.success("Product added successfully!");
+            toast.success("Product updated successfully!");
             navigate("/admin/product");
 
         } catch (error) {
+            setIsUpdating(false);
             console.log("Product save error:", error);
 
             toast.error(
@@ -136,10 +148,11 @@ export default function AdminEditProduct() {
                         </button>
 
                         <button
-                            onClick={handleSave}
+                            onClick={handleUpdate}
+                            disabled ={isUpdating}
                             className="rounded-xl bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700 active:scale-95"
                         >
-                            Update
+                            {isUpdating? "Updating" : "Update"}
                         </button>
                     </div>
                 </div>
@@ -166,6 +179,7 @@ export default function AdminEditProduct() {
                                 className={inputStyle}
                                 placeholder="Enter product ID"
                                 value={productId}
+                                disabled ={true}
                                 onChange={(e) => setProductId(e.target.value)}
                             />
                         </div>
@@ -431,10 +445,11 @@ export default function AdminEditProduct() {
                     </button>
 
                     <button
-                        onClick={handleSave}
+                        onClick={handleUpdate}
+                        disabled ={isUpdating}
                         className="rounded-xl bg-indigo-600 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700 active:scale-95"
                     >
-                        Save Product
+                        {isUpdating? "Updating" : "Update"}
                     </button>
 
                 </div>

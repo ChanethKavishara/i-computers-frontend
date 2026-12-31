@@ -52,6 +52,7 @@ export default function AdminProductPage() {
                     error.response?.data?.message ||
                     "Failed to load products"
                 );
+                navigate("/login"); //check this
 
             } finally {
                 setLoading(false);

@@ -3,6 +3,7 @@ import { Link, Route, Routes, useLocation } from "react-router-dom";
 import AdminProductPage from "./admin/adminProductPage";
 import AdminAddProduct from "./admin/adminAddProduct";
 import AdminEditProduct from "./admin/adminEditProduct";
+import AdminOrdersPage from "./admin/adminOrdersPage";
 
 export default function AdminPage(){
 
@@ -125,7 +126,7 @@ export default function AdminPage(){
             <div className="flex-1 min-w-0 min-h-0 h-full border-[10px] bg-primary border-primary rounded-2xl overflow-y-auto overflow-x-hidden">
 
                 <Routes>
-                    <Route path="/" element={<h1>Oders Dashbord</h1>}/>
+                    <Route path="/" element={<AdminOrdersPage/>}/>
                     <Route path="/product" element={<AdminProductPage/>}/>
                     <Route path="/add-product" element={<AdminAddProduct/>}/>
                     <Route path="/edit-product/" element={<AdminEditProduct/>}/>
