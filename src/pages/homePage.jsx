@@ -6,6 +6,7 @@ import CartPage from "./cart";
 import CheckoutPage from "./checkoutPage";
 import UserData from "../component/userData";
 import NotFoundPage from "./notFoundPage";
+import ContactUs from "./contactUs";
 
 export default function HomePage(){
     return (
@@ -19,7 +20,7 @@ export default function HomePage(){
                 <Routes>
                     <Route path="/" element={<h1>Welcome to Icompusers Store</h1>}/>
                     <Route path="/products" element={<ProductPage/>}/>
-                    <Route path="/contact-us" element={<h1>Contact us</h1>}/>
+                    <Route path="/contact-us" element={<ContactUs/>}/>
                     <Route path='/overview/:productId' element = {<ProductOverview/>}/>
                     <Route path='/cart' element = {<CartPage/>}/>
                     <Route path='/checkout' element = {<CheckoutPage/>}/>
