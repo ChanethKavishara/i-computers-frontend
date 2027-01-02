@@ -7,6 +7,7 @@ import CheckoutPage from "./checkoutPage";
 import UserData from "../component/userData";
 import NotFoundPage from "./notFoundPage";
 import ContactUs from "./contactUs";
+import Home from "./home";
 
 export default function HomePage(){
     return (
@@ -18,7 +19,7 @@ export default function HomePage(){
             className="w-full h-[calc(100%-100px)]  overflow-y-scroll"
             >
                 <Routes>
-                    <Route path="/" element={<h1>Welcome to Icompusers Store</h1>}/>
+                    <Route path="/" element={<Home/>}/>
                     <Route path="/products" element={<ProductPage/>}/>
                     <Route path="/contact-us" element={<ContactUs/>}/>
                     <Route path='/overview/:productId' element = {<ProductOverview/>}/>
